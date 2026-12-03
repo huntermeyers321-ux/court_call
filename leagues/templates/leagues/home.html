@@ -1,4 +1,5 @@
 {% extends "leagues/base.html" %}
+{% load league_extras %}
 {% block title %}Enter your code{% endblock %}
 {% block content %}
 <div class="enter">
@@ -14,6 +15,17 @@
       <button class="btn btn-court w-100" type="submit">Go</button>
     </form>
     <p class="hint">Enter the join code from your league director.</p>
+    {% if open_leagues %}
+    <div class="panel demo-list text-start mt-3">
+      <div class="panel-head">Open leagues</div>
+      {% for l in open_leagues %}
+        <a class="rowlink" href="{% url 'leagues:play' l.spectator_code %}">
+          <div><div class="name">{% division_icon l "me-2" %}{{ l.name }}</div><div class="sub">{{ l.get_level_display }} &middot; {{ l.get_division_display }}</div></div>
+          <i class="bi bi-chevron-right text-muted"></i>
+        </a>
+      {% endfor %}
+    </div>
+    {% endif %}
   </div>
 </div>
 {% endblock %}

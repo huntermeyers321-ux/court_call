@@ -40,7 +40,8 @@ def league_from_code(code):
 
 
 def home(request):
-    return render(request, "leagues/home.html", {"form": CodeForm()})
+    open_leagues = League.objects.filter(is_active=True).order_by("id")[:6]
+    return render(request, "leagues/home.html", {"form": CodeForm(), "open_leagues": open_leagues})
 
 
 def enter_code(request):

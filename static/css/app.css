@@ -113,8 +113,8 @@ input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1) opacit
 .tag-lock { background: rgba(213, 10, 10, .2); color: #ff6b6b; }
 
 /* ---------- home ---------- */
-.enter { min-height: calc(100vh - 140px); display: flex; align-items: center; justify-content: center; }
-.enter-box { width: 100%; max-width: 380px; text-align: center; }
+.enter { min-height: calc(100vh - 120px); padding: 2rem 0; display: flex; align-items: center; justify-content: center; }
+.enter-box { width: 100%; max-width: 420px; text-align: center; }
 .enter-box .ball-logo { display: none; }
 .enter-box h1 { font-size: 2.8rem; margin: .4rem 0 1.1rem; color: #fff; }
 .code-input { font-family: var(--display); font-weight: 600; font-size: 1.7rem; letter-spacing: .35em; text-transform: uppercase; text-align: center; padding: .75rem 1rem; padding-left: 1.35em; }
@@ -224,3 +224,5 @@ h1 .div-icon { font-size: .8em; }
 .div-mens { color: #4da3ff; }
 .div-mixed { color: #c084fc; }
 .div-scramble { color: #fbbf24; }
+.demo-list .rowlink { padding: .7rem 1rem; }
+.demo-list .rowlink .name { font-size: 1.05rem; }
