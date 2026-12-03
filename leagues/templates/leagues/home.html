@@ -19,7 +19,7 @@
     <div class="panel demo-list text-start mt-3">
       <div class="panel-head">Open leagues</div>
       {% for l in open_leagues %}
-        <a class="rowlink" href="{% url 'leagues:play' l.spectator_code %}">
+        <a class="rowlink" href="{% url 'leagues:play' l.join_code %}">
           <div><div class="name">{% division_icon l "me-2" %}{{ l.name }}</div><div class="sub">{{ l.get_level_display }} &middot; {{ l.get_division_display }}</div></div>
           <i class="bi bi-chevron-right text-muted"></i>
         </a>
