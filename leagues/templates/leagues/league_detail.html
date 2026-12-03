@@ -1,11 +1,12 @@
 {% extends "leagues/base.html" %}
+{% load league_extras %}
 {% block title %}{{ league.name }}{% endblock %}
 {% block content %}
 <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="{% url 'leagues:dashboard' %}">Leagues</a></li><li class="breadcrumb-item active">{{ league.name }}</li></ol></nav>
 <div class="pg-head">
   <div>
-    <h1>{{ league.name }}{% if not league.is_active %} <span class="tag align-middle">closed</span>{% endif %}</h1>
-    <div class="meta">{{ league.get_level_display }} &middot; {{ league.get_division_display }} &middot; {{ league.courts }} court{{ league.courts|pluralize }} &middot; games to {{ league.points_to_win }}</div>
+    <h1>{% division_icon league "me-2" %}{{ league.name }}{% if not league.is_active %} <span class="tag align-middle">closed</span>{% endif %}</h1>
+    <div class="meta">{{ league.get_level_display }} &middot; {% division_icon league "me-1" %}{{ league.get_division_display }} &middot; {{ league.courts }} court{{ league.courts|pluralize }} &middot; games to {{ league.points_to_win }}</div>
   </div>
   <div class="actions">
     <a class="btn btn-court btn-sm" href="{% url 'leagues:play' league.join_code %}" target="_blank">Player view <i class="bi bi-box-arrow-up-right ms-1"></i></a>

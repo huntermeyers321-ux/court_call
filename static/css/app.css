@@ -216,3 +216,11 @@ hr { border-color: var(--line); opacity: 1; }
 .player-chip .btn { color: var(--muted); }
 .player-chip .btn:hover { color: var(--coral); }
 .actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+/* ---------- division icons ---------- */
+.div-icon { font-size: .85em; vertical-align: -.05em; }
+h1 .div-icon { font-size: .8em; }
+.div-womens { color: #ff5fa2; }
+.div-mens { color: #4da3ff; }
+.div-mixed { color: #c084fc; }
+.div-scramble { color: #fbbf24; }

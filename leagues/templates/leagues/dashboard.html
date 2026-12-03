@@ -1,4 +1,5 @@
 {% extends "leagues/base.html" %}
+{% load league_extras %}
 {% block title %}Leagues{% endblock %}
 {% block content %}
 <div class="pg-head">
@@ -9,7 +10,7 @@
   {% for l in leagues %}
     <a class="rowlink {% if not l.is_active %}closed{% endif %}" href="{% url 'leagues:league_detail' l.id %}">
       <div>
-        <div class="name">{{ l.name }}{% if not l.is_active %} <span class="tag ms-1">closed</span>{% endif %}</div>
+        <div class="name">{% division_icon l "me-2" %}{{ l.name }}{% if not l.is_active %} <span class="tag ms-1">closed</span>{% endif %}</div>
         <div class="sub">{{ l.get_level_display }} &middot; {{ l.get_division_display }} &middot; {{ l.n_players }} players &middot; {{ l.n_sessions }} week{{ l.n_sessions|pluralize }}</div>
       </div>
       <div class="codes">Join<span class="code">{{ l.join_code }}</span><br>Watch<span class="code">{{ l.spectator_code }}</span></div>

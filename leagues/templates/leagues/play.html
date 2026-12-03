@@ -1,10 +1,11 @@
 {% extends "leagues/base.html" %}
+{% load league_extras %}
 {% block title %}{{ league.name }}{% endblock %}
 {% block content %}
 <div class="pg-head">
   <div>
-    <h1>{{ league.name }}</h1>
-    <div class="meta">{{ league.get_level_display }} &middot; {{ league.get_division_display }} &middot; games to {{ league.points_to_win }}{% if role != 'player' %} &middot; Spectator view{% endif %}</div>
+    <h1>{% division_icon league "me-2" %}{{ league.name }}</h1>
+    <div class="meta">{{ league.get_level_display }} &middot; {% division_icon league "me-1" %}{{ league.get_division_display }} &middot; games to {{ league.points_to_win }}{% if role != 'player' %} &middot; Spectator view{% endif %}</div>
   </div>
   {% if sessions|length > 1 %}
   <nav class="seg" aria-label="Week">
