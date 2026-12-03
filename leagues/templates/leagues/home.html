@@ -1,0 +1,26 @@
+{% extends "leagues/base.html" %}
+{% block title %}Enter your code{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="hero text-center mb-4">
+      <h1 class="display-6 fw-bold mb-1">Find your court</h1>
+      <p class="text-muted mb-0">Type the code your league director gave you.</p>
+    </div>
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <form method="post" action="{% url 'leagues:enter_code' %}">
+          {% csrf_token %}
+          <label for="id_code" class="form-label fw-semibold">Join or spectator code</label>
+          <input type="text" name="code" id="id_code" class="form-control form-control-lg text-center code-input {% if form.code.errors %}is-invalid{% endif %}"
+                 value="{{ form.code.value|default:'' }}" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="ABC123" required autofocus>
+          {% for e in form.code.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+          <div class="form-text mb-3">Not case sensitive. Codes never use the letters O, I or L, so if it looks like one, it's a number.</div>
+          <button class="btn btn-court btn-lg w-100" type="submit">Go to my league</button>
+        </form>
+      </div>
+    </div>
+    <p class="text-center text-muted small mt-3">Players use the <strong>join code</strong> to see their games and enter scores. Friends and family use the <strong>spectator code</strong> to follow along.</p>
+  </div>
+</div>
+{% endblock %}

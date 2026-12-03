@@ -1,0 +1,7 @@
+pb_venv/
+__pycache__/
+*.pyc
+staticfiles/
+LOCAL_ADMIN_LOGIN.txt
+.env
+db.sqlite3

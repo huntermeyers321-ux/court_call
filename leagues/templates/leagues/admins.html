@@ -1,0 +1,39 @@
+{% extends "leagues/base.html" %}
+{% block title %}Admins{% endblock %}
+{% block content %}
+<h1 class="h3 fw-bold mb-3">League administrators</h1>
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm"><div class="card-body">
+      <h2 class="h6 fw-bold text-uppercase text-muted">Current admins</h2>
+      <ul class="list-group list-group-flush">
+        {% for a in admins %}
+          <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+            <span><i class="bi bi-person-badge me-2"></i>{{ a.username }}{% if a.first_name %} <span class="text-muted">({{ a.first_name }})</span>{% endif %}{% if a.is_superuser %} <span class="badge text-bg-success ms-1">owner</span>{% endif %}</span>
+            {% if a != user and not a.is_superuser %}
+              <form method="post" action="{% url 'leagues:admin_delete' a.id %}" onsubmit="return confirm('Remove {{ a.username }}?')">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary">Remove</button></form>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="small text-muted mt-2 mb-0">Every admin can create leagues, enter players, build schedules and fix scores.</p>
+    </div></div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow-sm"><div class="card-body">
+      <h2 class="h6 fw-bold text-uppercase text-muted">Add a co-administrator</h2>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="mb-3">
+            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            <input class="form-control {% if field.errors %}is-invalid{% endif %}" type="{{ field.field.widget.input_type }}" name="{{ field.html_name }}" id="{{ field.id_for_label }}" value="{{ field.value|default:'' }}" {% if field.field.required %}required{% endif %} autocomplete="new-password">
+            {% for e in field.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+          </div>
+        {% endfor %}
+        <button class="btn btn-court" type="submit">Create admin</button>
+      </form>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

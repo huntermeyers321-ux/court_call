@@ -1,0 +1,14 @@
+{% extends "leagues/base.html" %}
+{% block title %}Edit week {{ session.number }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-6 col-lg-4">
+<h1 class="h3 fw-bold mb-3">Week {{ session.number }} &middot; {{ session.league.name }}</h1>
+<div class="card shadow-sm"><div class="card-body p-4">
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3"><label class="form-label fw-semibold" for="id_date">Date</label><input class="form-control" type="date" name="date" id="id_date" value="{{ form.date.value|date:'Y-m-d'|default:form.date.value }}" required></div>
+  <div class="mb-3"><label class="form-label fw-semibold" for="id_games_per_team">Games per {{ session.league.entrant_label|lower }}</label><input class="form-control" type="number" min="1" max="30" name="games_per_team" id="id_games_per_team" value="{{ form.games_per_team.value }}" required></div>
+  <div class="d-flex gap-2"><button class="btn btn-court" type="submit">Save</button><a class="btn btn-outline-secondary" href="{% url 'leagues:league_detail' session.league_id %}">Cancel</a></div>
+</form>
+</div></div></div></div>
+{% endblock %}

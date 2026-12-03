@@ -1,0 +1,44 @@
+{% extends "leagues/base.html" %}
+{% block title %}{{ league.name }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+  <div>
+    <h1 class="h3 fw-bold mb-0">{{ league.name }}</h1>
+    <div class="text-muted">{{ league.get_level_display }} &middot; {{ league.get_division_display }} &middot; games to {{ league.points_to_win }}</div>
+  </div>
+  <span class="badge rounded-pill {% if role == 'player' %}text-bg-success{% else %}text-bg-secondary{% endif %} fs-6">{% if role == 'player' %}<i class="bi bi-person-check me-1"></i>Player view{% else %}<i class="bi bi-eye me-1"></i>Spectator view{% endif %}</span>
+</div>
+
+{% if sessions|length > 1 %}
+<ul class="nav nav-pills week-tabs mb-3">
+  <li class="nav-item"><a class="nav-link {% if not focus %}active{% endif %}" href="?">All weeks</a></li>
+  {% for s in sessions %}
+    <li class="nav-item"><a class="nav-link {% if focus == s %}active{% endif %}" href="?week={{ s.id }}">Week {{ s.number }}</a></li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    {% for session in sessions %}
+      {% if not focus or focus == session %}
+      <section class="mb-4" id="week-{{ session.id }}">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <h2 class="h5 fw-bold mb-0">{% if sessions|length == 1 %}Schedule{% else %}Week {{ session.number }}{% endif %} <span class="text-muted fw-normal">&middot; {{ session.date|date:"D M j" }}</span></h2>
+          {% if session.scores_locked %}<span class="badge text-bg-warning"><i class="bi bi-lock-fill"></i> scores locked</span>{% endif %}
+        </div>
+        {% include "leagues/_schedule.html" with session=session %}
+      </section>
+      {% endif %}
+    {% empty %}
+      <p class="text-muted">The director hasn't scheduled any play dates yet.</p>
+    {% endfor %}
+  </div>
+  <div class="col-lg-5">
+    <div class="card shadow-sm sticky-lg-top standings-card">
+      <div class="card-header bg-white fw-bold">Standings{% if focus %} <span class="text-muted fw-normal">&middot; week {{ focus.number }} only</span>{% endif %}</div>
+      <div class="card-body p-2">{% include "leagues/_standings.html" %}</div>
+    </div>
+  </div>
+</div>
+{% endblock %}
