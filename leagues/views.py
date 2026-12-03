@@ -55,11 +55,26 @@ def enter_code(request):
     return render(request, "leagues/home.html", {"form": form})
 
 
+def current_session(sessions):
+    """The week players most likely want: the first one still being played, else the last one."""
+    for s in sessions:
+        if not s.is_complete:
+            return s
+    return sessions[-1] if sessions else None
+
+
 def play(request, code):
     league, role = league_from_code(code)
-    sessions = league.sessions.all()
-    focus_id = request.GET.get("week")
-    focus = sessions.filter(id=focus_id).first() if focus_id else None
+    sessions = list(league.sessions.all())
+    week = request.GET.get("week")
+    if week == "all":
+        focus = None
+    elif week:
+        focus = next((s for s in sessions if str(s.id) == week), None)
+        if focus is None:
+            focus = current_session(sessions)
+    else:
+        focus = current_session(sessions)
     return render(
         request,
         "leagues/play.html",
@@ -68,7 +83,7 @@ def play(request, code):
             "role": role,
             "code": normalize_code(code),
             "sessions": sessions,
-            "standings": league_standings(league, session=focus),
+            "standings": league_standings(league),
             "focus": focus,
             "score_form": ScoreForm(),
             "can_score": role == "player",

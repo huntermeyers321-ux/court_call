@@ -1,36 +1,45 @@
 {% load league_extras %}
-{# expects: session, league, can_score, score_form, role, code (for players) #}
+{# Compact court grid: one row per round, one column per court. #}
+{# expects: session, league, can_score, role, code (players) #}
 {% if session.has_schedule %}
-  {% for round_number, matches in session.rounds %}
-    <div class="round">
-      <div class="round-label">Round {{ round_number }}</div>
-      {% for m in matches %}
-        <div class="match-card" id="match-{{ m.id }}">
-          <div class="court-badge">Court {{ m.court }}</div>
-          <div class="sides">
-            <div class="side {{ m|side_class:'a' }}"><span class="name">{{ m.side_a_label }}</span><span class="score">{% if m.is_scored %}{{ m.score_a }}{% endif %}</span></div>
-            <div class="side {{ m|side_class:'b' }}"><span class="name">{{ m.side_b_label }}</span><span class="score">{% if m.is_scored %}{{ m.score_b }}{% endif %}</span></div>
+<div class="grid-wrap">
+<table class="grid">
+  <thead><tr><th class="rnd"></th>{% for c in session.court_numbers %}<th>Court {{ c }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for round_number, cells in session.grid %}
+    <tr>
+      <td class="rnd">{{ round_number }}</td>
+      {% for m in cells %}
+        <td>
+        {% if m %}
+          <div class="g" id="match-{{ m.id }}" data-court="Court {{ forloop.counter }}">
+            <div class="g-side {{ m|side_class:'a' }}"><span class="n">{{ m.side_a_label }}</span><span class="s">{% if m.is_scored %}{{ m.score_a }}{% endif %}</span></div>
+            <div class="g-side {{ m|side_class:'b' }}"><span class="n">{{ m.side_b_label }}</span><span class="s">{% if m.is_scored %}{{ m.score_b }}{% endif %}</span></div>
+            {% if role == 'admin' or can_score and not session.scores_locked %}
+              <details class="g-edit">
+                <summary class="{% if m.is_scored %}fix{% endif %}" title="{% if m.is_scored %}Fix score{% else %}Enter score{% endif %}">{% if m.is_scored %}<i class="bi bi-pencil-fill"></i>{% else %}+ score{% endif %}</summary>
+                <form method="post" action="{% if role == 'admin' %}{% url 'leagues:admin_score' m.id %}{% else %}{% url 'leagues:enter_score' code m.id %}{% endif %}" class="score-form">
+                  {% csrf_token %}
+                  <label class="visually-hidden" for="sa-{{ m.id }}">{{ m.side_a_label }} score</label>
+                  <input id="sa-{{ m.id }}" class="form-control" type="number" name="score_a" min="0" max="99" inputmode="numeric" value="{{ m.score_a|default_if_none:'' }}" required>
+                  <span class="dash">&ndash;</span>
+                  <label class="visually-hidden" for="sb-{{ m.id }}">{{ m.side_b_label }} score</label>
+                  <input id="sb-{{ m.id }}" class="form-control" type="number" name="score_b" min="0" max="99" inputmode="numeric" value="{{ m.score_b|default_if_none:'' }}" required>
+                  <button class="btn btn-court btn-sm" type="submit">Save</button>
+                </form>
+              </details>
+            {% endif %}
           </div>
-          {% if role == 'admin' or can_score and not session.scores_locked %}
-            <details class="score-entry">
-              <summary class="btn btn-sm {% if m.is_scored %}btn-outline-secondary{% else %}btn-court{% endif %}">{% if m.is_scored %}Fix score{% else %}Enter score{% endif %}</summary>
-              <form method="post" action="{% if role == 'admin' %}{% url 'leagues:admin_score' m.id %}{% else %}{% url 'leagues:enter_score' code m.id %}{% endif %}" class="score-form">
-                {% csrf_token %}
-                <label class="visually-hidden" for="sa-{{ m.id }}">{{ m.side_a_label }} score</label>
-                <input id="sa-{{ m.id }}" class="form-control" type="number" name="score_a" min="0" max="99" inputmode="numeric" placeholder="{{ m.side_a_label|truncatechars:14 }}" value="{{ m.score_a|default_if_none:'' }}" required>
-                <span class="dash">&ndash;</span>
-                <label class="visually-hidden" for="sb-{{ m.id }}">{{ m.side_b_label }} score</label>
-                <input id="sb-{{ m.id }}" class="form-control" type="number" name="score_b" min="0" max="99" inputmode="numeric" placeholder="{{ m.side_b_label|truncatechars:14 }}" value="{{ m.score_b|default_if_none:'' }}" required>
-                <button class="btn btn-court btn-sm" type="submit">Save</button>
-              </form>
-            </details>
-          {% elif not m.is_scored %}
-            <div class="small text-muted">{% if session.scores_locked %}Locked{% else %}Not played yet{% endif %}</div>
-          {% endif %}
-        </div>
+        {% else %}
+          <span class="g-empty"></span>
+        {% endif %}
+        </td>
       {% endfor %}
-    </div>
+    </tr>
   {% endfor %}
+  </tbody>
+</table>
+</div>
 {% else %}
   <p class="text-muted mb-0">No schedule yet for this week.</p>
 {% endif %}

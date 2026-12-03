@@ -1,32 +1,19 @@
 {% extends "leagues/base.html" %}
 {% block title %}Enter your code{% endblock %}
 {% block content %}
-<div class="row justify-content-center">
-  <div class="col-md-7 col-lg-5">
-    <div class="hero text-center mb-4">
-      {% include "leagues/_ball.html" %}
-      <h1 class="fw-bold mt-3 mb-2"><span class="text-gradient-sunset">Find your court.</span></h1>
-      <p class="mb-3">Type the code your league director gave you and you're on the schedule.</p>
-      <div class="feature-pills mb-1">
-        <span class="feature-pill"><i class="bi bi-calendar2-week-fill"></i>Round-robin schedules</span>
-        <span class="feature-pill"><i class="bi bi-trophy-fill"></i>Live standings</span>
-        <span class="feature-pill"><i class="bi bi-phone-fill"></i>Score from your phone</span>
-      </div>
-    </div>
-    <div class="card card-glow shadow-sm">
-      <div class="card-body p-4 p-md-5">
-        <form method="post" action="{% url 'leagues:enter_code' %}">
-          {% csrf_token %}
-          <label for="id_code" class="eyebrow d-block mb-2">Join or spectator code</label>
-          <input type="text" name="code" id="id_code" class="form-control form-control-lg text-center code-input {% if form.code.errors %}is-invalid{% endif %}"
-                 value="{{ form.code.value|default:'' }}" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="ABC123" required autofocus>
-          {% for e in form.code.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
-          <div class="form-text mb-3 mt-2">Not case sensitive. Codes never use the letters O, I or L, so if it looks like one, it's a number.</div>
-          <button class="btn btn-court btn-lg w-100" type="submit">Go to my league <i class="bi bi-arrow-right-short"></i></button>
-        </form>
-      </div>
-    </div>
-    <p class="text-center text-muted small mt-3">Players use the <strong class="text-gradient-sunset">join code</strong> to see their games and enter scores. Friends and family use the <strong class="text-gradient-lagoon">spectator code</strong> to follow along.</p>
+<div class="enter">
+  <div class="enter-box">
+    {% include "leagues/_ball.html" %}
+    <h1>Court Call</h1>
+    <form method="post" action="{% url 'leagues:enter_code' %}">
+      {% csrf_token %}
+      <label for="id_code" class="visually-hidden">League code</label>
+      <input type="text" name="code" id="id_code" class="form-control code-input mb-2 {% if form.code.errors %}is-invalid{% endif %}"
+             value="{{ form.code.value|default:'' }}" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="CODE" required autofocus>
+      {% for e in form.code.errors %}<div class="invalid-feedback d-block mb-2">{{ e }}</div>{% endfor %}
+      <button class="btn btn-court w-100" type="submit">Go</button>
+    </form>
+    <p class="hint">Enter the join code from your league director.</p>
   </div>
 </div>
 {% endblock %}

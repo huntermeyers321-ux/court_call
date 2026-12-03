@@ -1,44 +1,40 @@
 {% extends "leagues/base.html" %}
 {% block title %}{{ league.name }}{% endblock %}
 {% block content %}
-<div class="page-head d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+<div class="pg-head">
   <div>
-    <div class="eyebrow mb-1">{{ league.get_level_display }} &middot; {{ league.get_division_display }}</div>
-    <h1 class="fw-bold mb-0"><span class="text-gradient-sunset">{{ league.name }}</span></h1>
-    <div class="sub small mt-1"><i class="bi bi-bullseye me-1" style="color:var(--mango)"></i>Games to {{ league.points_to_win }}</div>
+    <h1>{{ league.name }}</h1>
+    <div class="meta">{{ league.get_level_display }} &middot; {{ league.get_division_display }} &middot; games to {{ league.points_to_win }}{% if role != 'player' %} &middot; Spectator view{% endif %}</div>
   </div>
-  <span class="badge rounded-pill role-pill {% if role == 'player' %}text-bg-success{% else %}text-bg-secondary{% endif %}">{% if role == 'player' %}<i class="bi bi-person-check-fill me-1"></i>Player view{% else %}<i class="bi bi-eye-fill me-1"></i>Spectator view{% endif %}</span>
+  {% if sessions|length > 1 %}
+  <nav class="seg" aria-label="Week">
+    {% for s in sessions %}<a class="{% if focus == s %}on{% endif %}" href="?week={{ s.id }}">Wk {{ s.number }}</a>{% endfor %}
+    <a class="{% if not focus %}on{% endif %}" href="?week=all">All</a>
+  </nav>
+  {% endif %}
 </div>
 
-{% if sessions|length > 1 %}
-<ul class="nav nav-pills week-tabs mb-3">
-  <li class="nav-item"><a class="nav-link {% if not focus %}active{% endif %}" href="?">All weeks</a></li>
-  {% for s in sessions %}
-    <li class="nav-item"><a class="nav-link {% if focus == s %}active{% endif %}" href="?week={{ s.id }}">Week {{ s.number }}</a></li>
-  {% endfor %}
-</ul>
-{% endif %}
-
-<div class="row g-4">
-  <div class="col-lg-7">
+<div class="row g-3">
+  <div class="col-lg-8">
     {% for session in sessions %}
       {% if not focus or focus == session %}
-      <section class="mb-4" id="week-{{ session.id }}">
-        <div class="d-flex align-items-center gap-2 mb-2">
-          <h2 class="h4 fw-bold mb-0">{% if sessions|length == 1 %}Schedule{% else %}Week {{ session.number }}{% endif %} <span class="text-muted fw-normal fs-6">&middot; {{ session.date|date:"D M j" }}</span></h2>
-          {% if session.scores_locked %}<span class="badge text-bg-warning"><i class="bi bi-lock-fill"></i> scores locked</span>{% endif %}
+      <section class="mb-3" id="week-{{ session.id }}">
+        <div class="wk-bar">
+          <h2 class="h5 mb-0">Week {{ session.number }}</h2>
+          <span class="when">{{ session.date|date:"l, M j" }}</span>
+          {% if session.scores_locked %}<span class="tag tag-lock">locked</span>{% endif %}
         </div>
         {% include "leagues/_schedule.html" with session=session %}
       </section>
       {% endif %}
     {% empty %}
-      <p class="text-muted">The director hasn't scheduled any play dates yet.</p>
+      <p class="text-muted">No play dates scheduled yet.</p>
     {% endfor %}
   </div>
-  <div class="col-lg-5">
-    <div class="card shadow-sm sticky-lg-top standings-card">
-      <div class="card-header d-flex align-items-center gap-2"><i class="bi bi-trophy-fill" style="color:var(--mango)"></i>Standings{% if focus %} <span class="text-muted fw-normal fs-6">&middot; week {{ focus.number }} only</span>{% endif %}</div>
-      <div class="card-body p-2">{% include "leagues/_standings.html" %}</div>
+  <div class="col-lg-4">
+    <div class="panel standings-stick">
+      <div class="panel-head">Standings</div>
+      {% include "leagues/_standings.html" %}
     </div>
   </div>
 </div>

@@ -133,6 +133,33 @@ class Session(models.Model):
             grouped.setdefault(m.round_number, []).append(m)
         return sorted(grouped.items())
 
+    @property
+    def court_count(self):
+        """Columns for the court grid: the league's courts, or more if a schedule used more."""
+        used = max((m.court for m in self.matches.all()), default=0)
+        return max(self.league.courts, used)
+
+    @property
+    def court_numbers(self):
+        return range(1, self.court_count + 1)
+
+    @property
+    def grid(self):
+        """Rows of (round_number, [match-or-None per court]) for the compact court grid."""
+        n = self.court_count
+        rows = []
+        for round_number, matches in self.rounds:
+            cells = [None] * n
+            for m in matches:
+                if 1 <= m.court <= n:
+                    cells[m.court - 1] = m
+            rows.append((round_number, cells))
+        return rows
+
+    @property
+    def is_complete(self):
+        return self.has_schedule and not self.matches.filter(score_a__isnull=True).exists()
+
 
 class Match(models.Model):
     session = models.ForeignKey(Session, on_delete=models.CASCADE, related_name="matches")

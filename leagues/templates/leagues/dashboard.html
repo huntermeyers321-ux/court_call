@@ -1,39 +1,21 @@
 {% extends "leagues/base.html" %}
 {% block title %}Leagues{% endblock %}
 {% block content %}
-<div class="page-head d-flex align-items-center justify-content-between mb-4">
-  <div>
-    <div class="eyebrow mb-1">Director dashboard</div>
-    <h1 class="fw-bold mb-0">Your leagues</h1>
-  </div>
-  <a class="btn btn-court" href="{% url 'leagues:league_create' %}"><i class="bi bi-plus-lg me-1"></i>New league</a>
+<div class="pg-head">
+  <h1>Leagues</h1>
+  <a class="btn btn-court btn-sm" href="{% url 'leagues:league_create' %}">New league</a>
 </div>
-{% if leagues %}
-<div class="row g-3 g-lg-4">
+<div class="panel">
   {% for l in leagues %}
-  <div class="col-md-6 col-xl-4">
-    <a class="card league-card h-100 text-decoration-none shadow-sm {% if not l.is_active %}opacity-50{% endif %}" href="{% url 'leagues:league_detail' l.id %}">
-      <div class="card-body">
-        <div class="d-flex justify-content-between align-items-start gap-2">
-          <h2 class="h4 fw-bold mb-1">{{ l.name }}</h2>
-          {% if not l.is_active %}<span class="badge text-bg-secondary">closed</span>{% endif %}
-        </div>
-        <div class="text-muted small mb-3">{{ l.get_level_display }} &middot; {{ l.get_division_display }}</div>
-        <div class="league-meta small mb-3"><i class="bi bi-people-fill me-1"></i>{{ l.n_players }} players &nbsp;&middot;&nbsp; <i class="bi bi-calendar3 me-1"></i>{{ l.n_sessions }} week{{ l.n_sessions|pluralize }} &nbsp;&middot;&nbsp; <i class="bi bi-grid-3x3-gap-fill me-1"></i>{{ l.courts }} courts</div>
-        <div class="d-flex flex-wrap gap-3 small">
-          <span><span class="text-muted">Join</span> <code class="code-chip">{{ l.join_code }}</code></span>
-          <span><span class="text-muted">Watch</span> <code class="code-chip">{{ l.spectator_code }}</code></span>
-        </div>
+    <a class="rowlink {% if not l.is_active %}closed{% endif %}" href="{% url 'leagues:league_detail' l.id %}">
+      <div>
+        <div class="name">{{ l.name }}{% if not l.is_active %} <span class="tag ms-1">closed</span>{% endif %}</div>
+        <div class="sub">{{ l.get_level_display }} &middot; {{ l.get_division_display }} &middot; {{ l.n_players }} players &middot; {{ l.n_sessions }} week{{ l.n_sessions|pluralize }}</div>
       </div>
+      <div class="codes">Join<span class="code">{{ l.join_code }}</span><br>Watch<span class="code">{{ l.spectator_code }}</span></div>
     </a>
-  </div>
+  {% empty %}
+    <div class="panel-pad text-center text-muted">No leagues yet.</div>
   {% endfor %}
 </div>
-{% else %}
-<div class="card shadow-sm"><div class="card-body text-center p-5">
-  {% include "leagues/_ball.html" with cls="ball-logo hero-ball" %}
-  <p class="lead mt-3 mb-3">No leagues yet.</p>
-  <a class="btn btn-court" href="{% url 'leagues:league_create' %}">Create your first league</a>
-</div></div>
-{% endif %}
 {% endblock %}
