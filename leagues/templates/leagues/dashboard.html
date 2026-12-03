@@ -1,23 +1,29 @@
 {% extends "leagues/base.html" %}
 {% block title %}Leagues{% endblock %}
 {% block content %}
-<div class="d-flex align-items-center justify-content-between mb-3">
-  <h1 class="h3 fw-bold mb-0">Your leagues</h1>
+<div class="page-head d-flex align-items-center justify-content-between mb-4">
+  <div>
+    <div class="eyebrow mb-1">Director dashboard</div>
+    <h1 class="fw-bold mb-0">Your leagues</h1>
+  </div>
   <a class="btn btn-court" href="{% url 'leagues:league_create' %}"><i class="bi bi-plus-lg me-1"></i>New league</a>
 </div>
 {% if leagues %}
-<div class="row g-3">
+<div class="row g-3 g-lg-4">
   {% for l in leagues %}
   <div class="col-md-6 col-xl-4">
     <a class="card league-card h-100 text-decoration-none shadow-sm {% if not l.is_active %}opacity-50{% endif %}" href="{% url 'leagues:league_detail' l.id %}">
       <div class="card-body">
-        <div class="d-flex justify-content-between align-items-start">
-          <h2 class="h5 fw-bold mb-1">{{ l.name }}</h2>
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <h2 class="h4 fw-bold mb-1">{{ l.name }}</h2>
           {% if not l.is_active %}<span class="badge text-bg-secondary">closed</span>{% endif %}
         </div>
-        <div class="text-muted small mb-2">{{ l.get_level_display }} &middot; {{ l.get_division_display }}</div>
-        <div class="small"><i class="bi bi-people me-1"></i>{{ l.n_players }} players &middot; <i class="bi bi-calendar3 me-1"></i>{{ l.n_sessions }} week{{ l.n_sessions|pluralize }} &middot; <i class="bi bi-grid-3x3-gap me-1"></i>{{ l.courts }} courts</div>
-        <div class="mt-2 small">Join <code class="code-chip">{{ l.join_code }}</code> &nbsp; Watch <code class="code-chip">{{ l.spectator_code }}</code></div>
+        <div class="text-muted small mb-3">{{ l.get_level_display }} &middot; {{ l.get_division_display }}</div>
+        <div class="league-meta small mb-3"><i class="bi bi-people-fill me-1"></i>{{ l.n_players }} players &nbsp;&middot;&nbsp; <i class="bi bi-calendar3 me-1"></i>{{ l.n_sessions }} week{{ l.n_sessions|pluralize }} &nbsp;&middot;&nbsp; <i class="bi bi-grid-3x3-gap-fill me-1"></i>{{ l.courts }} courts</div>
+        <div class="d-flex flex-wrap gap-3 small">
+          <span><span class="text-muted">Join</span> <code class="code-chip">{{ l.join_code }}</code></span>
+          <span><span class="text-muted">Watch</span> <code class="code-chip">{{ l.spectator_code }}</code></span>
+        </div>
       </div>
     </a>
   </div>
@@ -25,7 +31,8 @@
 </div>
 {% else %}
 <div class="card shadow-sm"><div class="card-body text-center p-5">
-  <p class="lead mb-3">No leagues yet.</p>
+  {% include "leagues/_ball.html" with cls="ball-logo hero-ball" %}
+  <p class="lead mt-3 mb-3">No leagues yet.</p>
   <a class="btn btn-court" href="{% url 'leagues:league_create' %}">Create your first league</a>
 </div></div>
 {% endif %}

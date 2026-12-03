@@ -1,11 +1,11 @@
 {% extends "leagues/base.html" %}
 {% block title %}Admins{% endblock %}
 {% block content %}
-<h1 class="h3 fw-bold mb-3">League administrators</h1>
+<h1 class="h2 fw-bold mb-3">League administrators</h1>
 <div class="row g-4">
   <div class="col-md-6">
     <div class="card shadow-sm"><div class="card-body">
-      <h2 class="h6 fw-bold text-uppercase text-muted">Current admins</h2>
+      <h2 class="eyebrow mb-3">Current admins</h2>
       <ul class="list-group list-group-flush">
         {% for a in admins %}
           <li class="list-group-item d-flex justify-content-between align-items-center px-0">
@@ -21,7 +21,7 @@
   </div>
   <div class="col-md-6">
     <div class="card shadow-sm"><div class="card-body">
-      <h2 class="h6 fw-bold text-uppercase text-muted">Add a co-administrator</h2>
+      <h2 class="eyebrow mb-3">Add a co-administrator</h2>
       <form method="post" novalidate>
         {% csrf_token %}
         {% for field in form %}

@@ -2,9 +2,12 @@
 {% block title %}Admin login{% endblock %}
 {% block content %}
 <div class="row justify-content-center">
-  <div class="col-md-5 col-lg-4">
-    <h1 class="h3 fw-bold mb-3">League admin login</h1>
-    <div class="card shadow-sm"><div class="card-body p-4">
+  <div class="col-md-6 col-lg-4">
+    <div class="text-center mb-3">
+      <div class="eyebrow mb-1">League director</div>
+      <h1 class="h2 fw-bold mb-0"><span class="text-gradient-lagoon">Admin login</span></h1>
+    </div>
+    <div class="card card-glow shadow-sm"><div class="card-body p-4">
       <form method="post">
         {% csrf_token %}
         {% if form.errors %}<div class="alert alert-warning py-2">Username and password didn't match.</div>{% endif %}
@@ -14,6 +17,7 @@
         <button class="btn btn-court w-100" type="submit">Log in</button>
       </form>
     </div></div>
+    <p class="text-center text-muted small mt-3">Players don't need an account. <a href="{% url 'leagues:home' %}">Enter a code instead</a>.</p>
   </div>
 </div>
 {% endblock %}

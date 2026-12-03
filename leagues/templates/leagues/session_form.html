@@ -2,7 +2,7 @@
 {% block title %}Edit week {{ session.number }}{% endblock %}
 {% block content %}
 <div class="row justify-content-center"><div class="col-md-6 col-lg-4">
-<h1 class="h3 fw-bold mb-3">Week {{ session.number }} &middot; {{ session.league.name }}</h1>
+<h1 class="h2 fw-bold mb-3">Week {{ session.number }} &middot; {{ session.league.name }}</h1>
 <div class="card shadow-sm"><div class="card-body p-4">
 <form method="post">
   {% csrf_token %}

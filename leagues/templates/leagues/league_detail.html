@@ -2,13 +2,13 @@
 {% block title %}{{ league.name }}{% endblock %}
 {% block content %}
 <nav aria-label="breadcrumb"><ol class="breadcrumb small mb-2"><li class="breadcrumb-item"><a href="{% url 'leagues:dashboard' %}">Leagues</a></li><li class="breadcrumb-item active">{{ league.name }}</li></ol></nav>
-<div class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
+<div class="page-head d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
   <div>
-    <h1 class="h3 fw-bold mb-0">{{ league.name }} {% if not league.is_active %}<span class="badge text-bg-secondary fs-6 align-middle">closed</span>{% endif %}</h1>
+    <h1 class="fw-bold mb-0"><span class="text-gradient-sunset">{{ league.name }}</span> {% if not league.is_active %}<span class="badge text-bg-secondary fs-6 align-middle">closed</span>{% endif %}</h1>
     <div class="text-muted">{{ league.get_level_display }} &middot; {{ league.get_division_display }} &middot; up to {{ league.courts }} court{{ league.courts|pluralize }} &middot; games to {{ league.points_to_win }}</div>
   </div>
   <div class="d-flex flex-wrap gap-2">
-    <a class="btn btn-outline-secondary btn-sm" href="{% url 'leagues:play' league.join_code %}" target="_blank"><i class="bi bi-box-arrow-up-right me-1"></i>Player view</a>
+    <a class="btn btn-lagoon btn-sm" href="{% url 'leagues:play' league.join_code %}" target="_blank"><i class="bi bi-box-arrow-up-right me-1"></i>Player view</a>
     <a class="btn btn-outline-secondary btn-sm" href="{% url 'leagues:league_edit' league.id %}"><i class="bi bi-pencil me-1"></i>Edit</a>
     <form method="post" action="{% url 'leagues:league_toggle_active' league.id %}">{% csrf_token %}<button class="btn btn-outline-secondary btn-sm">{% if league.is_active %}Close to players{% else %}Reopen{% endif %}</button></form>
     <form method="post" action="{% url 'leagues:league_delete' league.id %}" onsubmit="return confirm('Delete this league and all of its games? This cannot be undone.')">{% csrf_token %}<button class="btn btn-outline-secondary btn-sm">Delete</button></form>
@@ -17,15 +17,15 @@
 
 <div class="row g-3 mb-4">
   <div class="col-sm-6">
-    <div class="card code-card shadow-sm h-100"><div class="card-body">
-      <div class="small text-uppercase text-muted fw-semibold">Join code <span class="fw-normal text-lowercase">(players: see games, enter scores)</span></div>
+    <div class="card code-card code-card--join shadow-sm h-100"><div class="card-body ps-4">
+      <div class="eyebrow">Join code <span class="fw-normal text-lowercase">(players: see games, enter scores)</span></div>
       <div class="display-6 fw-bold code-big">{{ league.join_code }}</div>
     </div></div>
   </div>
   <div class="col-sm-6">
-    <div class="card code-card shadow-sm h-100"><div class="card-body d-flex justify-content-between align-items-end">
+    <div class="card code-card code-card--watch shadow-sm h-100"><div class="card-body ps-4 d-flex justify-content-between align-items-end">
       <div>
-        <div class="small text-uppercase text-muted fw-semibold">Spectator code <span class="fw-normal text-lowercase">(view only)</span></div>
+        <div class="eyebrow">Spectator code <span class="fw-normal text-lowercase">(view only)</span></div>
         <div class="display-6 fw-bold code-big">{{ league.spectator_code }}</div>
       </div>
       <form method="post" action="{% url 'leagues:league_regenerate_codes' league.id %}" onsubmit="return confirm('Generate new codes? The old ones stop working.')">{% csrf_token %}<button class="btn btn-link btn-sm text-muted">new codes</button></form>
@@ -45,7 +45,7 @@
     <div class="row g-4">
       <div class="col-md-5">
         <div class="card shadow-sm"><div class="card-body">
-          <h2 class="h6 fw-bold text-uppercase text-muted">Add players</h2>
+          <h2 class="eyebrow mb-3">Add players</h2>
           <form method="post" action="{% url 'leagues:players_add' league.id %}">
             {% csrf_token %}
             <textarea class="form-control mb-2" name="names" rows="6" placeholder="One player per line&#10;Rachel Carter&#10;Johnny B" required></textarea>
@@ -53,7 +53,7 @@
           </form>
           {% if not league.is_scramble %}
           <hr>
-          <h2 class="h6 fw-bold text-uppercase text-muted">Make teams</h2>
+          <h2 class="eyebrow mb-3">Make teams</h2>
           <form method="post" action="{% url 'leagues:teams_auto' league.id %}" class="mb-3">{% csrf_token %}
             <button class="btn btn-outline-secondary w-100" {% if free_players|length < 2 %}disabled{% endif %}>Pair up the {{ free_players|length }} unassigned player{{ free_players|length|pluralize }} in order</button>
           </form>
@@ -72,7 +72,7 @@
       <div class="col-md-7">
         {% if not league.is_scramble %}
         <div class="card shadow-sm mb-3"><div class="card-body">
-          <h2 class="h6 fw-bold text-uppercase text-muted">Teams ({{ teams|length }})</h2>
+          <h2 class="eyebrow mb-3">Teams ({{ teams|length }})</h2>
           {% for t in teams %}
             <div class="d-flex justify-content-between align-items-center border-bottom py-2">
               <div><strong>{{ t.name }}</strong><div class="small text-muted">{% for p in t.players.all %}{{ p.name }}{% if not forloop.last %} &amp; {% endif %}{% endfor %}</div></div>
@@ -82,11 +82,11 @@
         </div></div>
         {% endif %}
         <div class="card shadow-sm"><div class="card-body">
-          <h2 class="h6 fw-bold text-uppercase text-muted">{% if league.is_scramble %}Players{% else %}Players not on a team{% endif %} ({% if league.is_scramble %}{{ league.players.count }}{% else %}{{ free_players|length }}{% endif %})</h2>
+          <h2 class="eyebrow mb-3">{% if league.is_scramble %}Players{% else %}Players not on a team{% endif %} ({% if league.is_scramble %}{{ league.players.count }}{% else %}{{ free_players|length }}{% endif %})</h2>
           <div class="d-flex flex-wrap gap-2">
             {% for p in league.players.all %}{% if league.is_scramble or p in free_players %}
               <form method="post" action="{% url 'leagues:player_delete' p.id %}" class="d-inline">{% csrf_token %}
-                <span class="badge rounded-pill text-bg-light border fs-6 fw-normal">{{ p.name }} <button class="btn btn-link btn-sm p-0 ms-1 text-muted align-baseline" title="Remove"><i class="bi bi-x"></i></button></span>
+                <span class="badge rounded-pill player-chip fs-6">{{ p.name }} <button class="btn btn-link btn-sm p-0 ms-1 text-muted align-baseline" title="Remove"><i class="bi bi-x"></i></button></span>
               </form>
             {% endif %}{% empty %}<span class="text-muted">None yet.</span>{% endfor %}
           </div>
@@ -101,7 +101,7 @@
       <div class="col-lg-8">
         {% for session in sessions %}
           <section class="card shadow-sm mb-3" id="week-{{ session.id }}">
-            <div class="card-header bg-white d-flex flex-wrap align-items-center gap-2">
+            <div class="card-header d-flex flex-wrap align-items-center gap-2">
               <strong>Week {{ session.number }}</strong> <span class="text-muted">{{ session.date|date:"D M j" }} &middot; {{ session.games_per_team }} games per {{ league.entrant_label|lower }}</span>
               {% if session.scores_locked %}<span class="badge text-bg-warning"><i class="bi bi-lock-fill"></i> locked</span>{% endif %}
               <div class="ms-auto d-flex flex-wrap gap-1">
@@ -117,7 +117,7 @@
       </div>
       <div class="col-lg-4">
         <div class="card shadow-sm"><div class="card-body">
-          <h2 class="h6 fw-bold text-uppercase text-muted">Add a week</h2>
+          <h2 class="eyebrow mb-3">Add a week</h2>
           <form method="post" action="{% url 'leagues:session_add' league.id %}">
             {% csrf_token %}
             <div class="mb-2"><label class="form-label" for="id_date">Date</label><input class="form-control" type="date" name="date" id="id_date" required></div>

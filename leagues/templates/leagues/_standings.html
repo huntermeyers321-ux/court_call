@@ -4,12 +4,12 @@
   <tbody>
   {% for r in standings %}
     <tr class="{% if r.rank == 1 and r.played %}table-success{% endif %}">
-      <td class="text-muted">{{ r.rank }}</td>
-      <td class="fw-semibold">{{ r.name }}</td>
-      <td class="text-center">{{ r.record }}</td>
+      <td class="rank">{{ r.rank }}</td>
+      <td class="fw-bold">{% if r.rank == 1 and r.played %}<i class="bi bi-trophy-fill trophy"></i>{% endif %}{{ r.name }}</td>
+      <td class="text-center fw-semibold">{{ r.record }}</td>
       <td class="text-center d-none d-sm-table-cell">{{ r.played }}</td>
       <td class="text-center">{{ r.points_for }}</td>
-      <td class="text-center {% if r.diff > 0 %}text-success{% elif r.diff < 0 %}text-secondary{% endif %}">{% if r.diff > 0 %}+{% endif %}{{ r.diff }}</td>
+      <td class="text-center fw-semibold {% if r.diff > 0 %}text-success{% elif r.diff < 0 %}text-secondary{% endif %}">{% if r.diff > 0 %}+{% endif %}{{ r.diff }}</td>
     </tr>
   {% empty %}
     <tr><td colspan="6" class="text-muted">No {{ league.entrant_label|lower }}s yet.</td></tr>
@@ -17,4 +17,4 @@
   </tbody>
 </table>
 </div>
-<p class="small text-muted mt-2 mb-0">Ranked by wins and losses, then total points, then point differential.</p>
+<p class="small text-muted mt-2 mb-0 px-1">Ranked by wins and losses, then total points, then point differential.</p>
