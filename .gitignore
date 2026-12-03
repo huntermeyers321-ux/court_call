@@ -5,3 +5,4 @@ staticfiles/
 LOCAL_ADMIN_LOGIN.txt
 .env
 db.sqlite3
+RENDER_ADMIN_LOGIN.txt
