@@ -87,6 +87,11 @@ class Command(BaseCommand):
         generate_session_schedule(s)
         score_session(s, 0.5)
 
+        # Fixed, memorable codes for the demo leagues so they survive every redeploy
+        # (letters only from the code alphabet: no 0/O/1/I/L).
+        fixed = {names[0]: ("MNW222", "MNW333"), names[1]: ("TMD222", "TMD333"), names[2]: ("SAT222", "SAT333")}
         for l in League.objects.filter(name__in=names):
+            l.join_code, l.spectator_code = fixed[l.name]
+            l.save(update_fields=["join_code", "spectator_code"])
             self.stdout.write(f"{l.name}: join {l.join_code}  spectator {l.spectator_code}")
         self.stdout.write(self.style.SUCCESS("Demo data loaded."))
